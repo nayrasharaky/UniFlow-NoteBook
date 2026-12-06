@@ -4,14 +4,23 @@ Your Academic Life, Organized in One Place.
 UniFlow is a student-focused academic dashboard designed to help students organize their university life, manage their studies, and track their academic progress through one simple and interactive platform.
 
 ✨ Features
+
 • User Authentication: Login, registration, and logout functionality.
+
 • Personalized Dashboard: A dedicated academic space for each user.
+
 • Study Planner: Organize study sessions and manage daily learning tasks.
+
 • Courses Management: Keep track of enrolled courses and academic progress.
+
 • Assignments: View and manage academic assignments.
+
 • Notebook: A dedicated space for organizing study notes.
+
 • Events & Sessions: Keep track of important academic activities.
+
 • Theme Customization: Switch between available themes.
+
 • Local Data Storage: Uses LocalStorage to save user data and preferences in the browser.
 
 🛠️ Technologies Used
