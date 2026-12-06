@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniFlow — Smart University Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>
+(function () {
+    try {
+        const user = JSON.parse(localStorage.getItem("uniflow_currentUser"));
+        const authenticatedSession = sessionStorage.getItem("uniflow_login_session");
+        if (!user || user.role === "admin" || authenticatedSession !== String(user.id)) {
+            document.documentElement.style.display = "none";
+            window.location.replace("login.html");
+        }
+    } catch (error) {
+        document.documentElement.style.display = "none";
+        window.location.replace("login.html");
+    }
+})();
+</script>
+</head>
+
+<body>
+    
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+    <div class="brand-mark">
+        <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+    <div>
+        <strong>UniFlow</strong>
+        <span>Student Companion</span>
+    </div>
+</div>
+
+<div class="profile-mini">
+    <div class="avatar" id="sideAvatar">NS</div>
+    <div>
+        <strong id="sideName">Nayra Sharaky</strong>
+        <span id="sideRole">Year 2 · Computer Science</span>
+    </div>
+</div>
+
+<nav class="nav">
+<a class="nav-link active" href="#dashboard">
+    <i class="fa-solid fa-grid-2"></i>Dashboard</a>
+<a class="nav-link" href="#courses">
+    <i class="fa-solid fa-book-open"></i>My Courses</a>
+<a class="nav-link" href="#notebook">
+    <i class="fa-solid fa-book"></i>My Notebook</a>
+<a class="nav-link" href="#planner">
+    <i class="fa-regular fa-calendar"></i>Planner</a>
+<a class="nav-link" href="#assignments">
+    <i class="fa-solid fa-list-check"></i>Assignments</a>
+<a class="nav-link" href="#study">
+    <i class="fa-solid fa-clock"></i>Study Planner</a>
+<a class="nav-link" href="#grades">
+    <i class="fa-solid fa-chart-simple"></i>Grades & GPA</a>
+<a class="nav-link" href="#progress">
+    <i class="fa-solid fa-chart-line"></i>Progress</a>
+<a class="nav-link" href="#notifications">
+    <i class="fa-regular fa-bell"></i>Notifications <b class="badge">3</b></a>
+<a class="nav-link" href="#profile">
+    <i class="fa-regular fa-user"></i>Profile</a>
+<a class="nav-link" href="#settings">
+    <i class="fa-solid fa-gear"></i>Settings</a>
+</nav>
+
+<div class="sidebar-bottom">
+    <button id="themeBtn" class="side-action">
+        <i class="fa-regular fa-moon"></i> Dark mode</button>
+        <button id="logoutBtn" class="side-action danger">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+        </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+    <button class="icon-btn mobile-menu" id="menuBtn">
+        <i class="fa-solid fa-bars"></i></button>
+        <div class="search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="globalSearch" placeholder="Search courses, tasks...">
+        </div>
+        <div class="top-actions">
+            <button class="icon-btn" id="quickAddBtn" title="Add Assignment">
+                <i class="fa-solid fa-plus"></i></button>
+                <button class="icon-btn notification-btn" onclick="location.hash='notifications'">
+                    <i class="fa-regular fa-bell"></i><span></span></button>
+                    <div class="top-user">
+                        <div class="avatar small" id="topAvatar">NS</div>
+                        <div><strong id="topName">Nayra</strong><span id="topRole">Year 2</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+<div id="pageContent" class="page-content"></div>
+</main>
+</div>
+
+<div class="modal" id="modal">
+    <div class="modal-card">
+        <button class="modal-close" id="modalClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+            <div id="modalContent">
+            </div>
+        </div>
+    </div>
+<div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check"></i><span></span></div>
+<script src="js/app.js"></script>
+</body>
+</html>
