@@ -24,9 +24,13 @@ UniFlow is a student-focused academic dashboard designed to help students organi
 • Local Data Storage: Uses LocalStorage to save user data and preferences in the browser.
 
 🛠️ Technologies Used
+
 • HTML5
+
 • CSS3
+
 • JavaScript
+
 • Browser LocalStorage
 
 🚀 Getting Started
